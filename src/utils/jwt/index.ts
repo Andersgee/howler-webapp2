@@ -66,7 +66,13 @@ export async function createTokenFromUser(user: TokenUser) {
 }
 
 export async function createSessionToken() {
+  if (SECRET) {
+    console.info("before createSessionToken, secret exists");
+  } else {
+    console.info("before createSessionToken, secret does NOT exists");
+  }
   const jwt = await new SignJWT({ csrf: crypto.randomUUID() }).setProtectedHeader({ alg: "HS256" }).sign(SECRET);
+  console.info("after createSessionToken");
   return jwt;
 }
 
